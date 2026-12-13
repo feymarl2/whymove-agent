@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.local
+video/remotion/node_modules
+video/remotion/public/*.mp3
+__pycache__
+video/*.mp4
+video/remotion/

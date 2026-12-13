@@ -1,0 +1,88 @@
+:root { color-scheme: dark; --bg:#04060f; --card:rgba(13,22,48,.72); --line:rgba(34,211,238,.35);
+  --txt:#eef2ff; --mut:#9fb0d8; --cyan:#22d3ee; --green:#8be04e; --violet:#818cf8; --red:#ff5c7a; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--txt);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+.bg { position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(760px 760px at 14% -10%, rgba(34,211,238,.20), transparent 65%),
+    radial-gradient(820px 820px at 88% 55%, rgba(139,224,78,.14), transparent 65%),
+    radial-gradient(560px 560px at 55% 110%, rgba(129,140,248,.13), transparent 65%), var(--bg); }
+main { max-width:980px; margin:0 auto; padding:40px 18px 70px; }
+header { text-align:center; margin-bottom:28px; }
+.kicker { letter-spacing:6px; font-size:12px; font-weight:800; color:var(--cyan); }
+h1 { font-size:clamp(44px,8vw,76px); margin:8px 0; font-weight:900; line-height:1.05; }
+h1 span { background:linear-gradient(92deg,var(--cyan),var(--green));
+  -webkit-background-clip:text; background-clip:text; color:transparent; }
+header p { color:var(--mut); max-width:720px; margin:0 auto; font-size:17px; line-height:1.55; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:20px;
+  padding:22px; margin:18px 0; box-shadow:0 18px 44px rgba(0,0,0,.45),0 0 26px rgba(34,211,238,.10);
+  backdrop-filter:blur(6px); }
+h2 { margin:0 0 14px; font-size:24px; } h3 { margin:20px 0 8px; font-size:17px; color:var(--cyan); }
+.row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+input { flex:1 1 320px; background:rgba(4,10,24,.85); border:1px solid var(--line); color:var(--txt);
+  border-radius:12px; padding:13px 16px; font-size:16px; }
+button { background:linear-gradient(92deg,var(--cyan),var(--green)); color:#04140a; border:0;
+  border-radius:12px; padding:13px 22px; font-size:16px; font-weight:800; cursor:pointer; }
+button:disabled { opacity:.55; cursor:wait; }
+button.watch { background:rgba(4,10,24,.85); color:var(--cyan); border:1px solid var(--line); }
+button.watch.on { color:var(--green); border-color:var(--green); }
+.chips { margin-top:12px; }
+.chip { background:rgba(34,211,238,.10); color:var(--txt); border:1px solid var(--line);
+  padding:7px 16px; border-radius:999px; font-size:14px; }
+.chip:hover { border-color:var(--green); }
+.trace { margin:16px 0 0; padding-left:22px; color:var(--mut); line-height:1.7; font-size:15px; }
+.trace strong { color:var(--cyan); } .trace em { color:#6d7fa8; font-style:normal; font-size:13px; }
+.memo-head { display:flex; gap:16px; align-items:center; }
+.memo-head img { border-radius:50%; }
+.memo-head h2 { margin:0; } .sym { color:var(--mut); font-size:16px; }
+.muted { color:var(--mut); margin:4px 0 0; }
+.risk { margin-left:auto; text-align:center; border:1px solid var(--line); border-radius:16px; padding:8px 18px; }
+.risk span { display:block; font-size:11px; letter-spacing:3px; color:var(--mut); font-weight:800; }
+.risk strong { font-size:34px; color:var(--green); } .risk small { font-size:15px; color:var(--mut); }
+.verdict { font-size:20px; font-weight:800; line-height:1.4; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:16px 0; }
+.grid div { background:rgba(4,10,24,.6); border:1px solid rgba(34,211,238,.22);
+  border-top:3px solid var(--cyan); border-radius:14px; padding:14px 16px; }
+.grid span { display:block; font-size:12px; letter-spacing:1.5px; color:var(--mut); font-weight:700; text-transform:uppercase; }
+.grid strong { font-size:21px; }
+.spark { width:100%; height:96px; }
+.findings,.risks,.log { line-height:1.65; padding-left:22px; margin:6px 0; }
+.risks li { color:#ffb3c1; }
+.log { list-style:none; padding:0; color:var(--mut); font-size:15px; }
+.log span { color:var(--cyan); font-variant-numeric:tabular-nums; }
+.live { color:var(--green); font-size:14px; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:15px; }
+th,td { text-align:left; padding:9px 10px; border-bottom:1px solid rgba(34,211,238,.14); white-space:nowrap; }
+th { color:var(--mut); font-size:12px; letter-spacing:1.5px; text-transform:uppercase; }
+a { color:var(--cyan); }
+.btnlink { border:1px solid var(--line); border-radius:12px; padding:12px 20px; font-weight:700; text-decoration:none; }
+.up { color:var(--green); } .down { color:var(--red); }
+.attr { color:#6d7fa8; font-size:13px; margin:14px 0 0; }
+
+/* Design-stack polish: ui-ux-pro-max (glass dashboard, focus, contrast),
+   hallmark floor (tokens, focus-visible, reduced motion, overflow clip),
+   better-motion (press 0.96/150ms ease-out, transitions not keyframes),
+   magic-ui principle (one intentional motion idea: glass + glow, no stacking). */
+html, body { overflow-x: clip; }
+:root { --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace; }
+body { font-family: var(--font); }
+.grid strong, td, .log, .risk strong { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.kicker { letter-spacing: .04em; text-transform: none; font-size: 14px; }
+.grid span, th, .risk span { letter-spacing: .02em; text-transform: none; }
+button, .chip, .btnlink, input { transition: border-color 150ms cubic-bezier(0.2,0,0,1),
+  background-color 150ms cubic-bezier(0.2,0,0,1), transform 150ms cubic-bezier(0.2,0,0,1); }
+button:active:not(:disabled), .chip:active { transform: scale(0.96); }
+button:hover:not(:disabled), .chip:hover { border-color: var(--green); }
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.card { animation: rise 300ms cubic-bezier(0.2,0,0,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .card { animation: none; }
+  button, .chip, .btnlink, input { transition: none; }
+  button:active:not(:disabled), .chip:active { transform: none; }
+}
+@media (max-width: 640px) { main { padding: 26px 12px 50px; } .card { padding: 16px; }
+  .memo-head { flex-wrap: wrap; } .risk { margin-left: 0; } }
